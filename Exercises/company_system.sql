@@ -100,7 +100,7 @@ values ('123456789', '1', 32.5),
 ('987654321', '30', 20.0),
 ('987654321', '20', 15.0),
 ('888665555', '20', null);
-insert into dependent (ENumber , Dependent_name, Gender, BDate, Relationship)
+insert into dependent (ENumber, Dependent_name, Gender, BDate, Relationship)
 values ('333445555', 'Alice', 'F', '1986-04-05', 'Daughter'),
 ('333445555', 'Theodore', 'M', '1983-10-25', 'Son'),
 ('333445555', 'Joy', 'F', '1958-05-03', 'Spouse'),
@@ -114,6 +114,3 @@ update department set Mgr_En = '888665555' where DNumber = '1';
 update employee set Super_ENumber = '333445555' where ENumber = '123456789' or ENumber = '666884444' or ENumber = '453453453';
 update employee set Super_ENumber = '888665555' where ENumber = '333445555' or ENumber = '987654321';
 update employee set Super_ENumber = '987654321' where ENumber = '999887777' or ENumber = '987987987';
-
-
-
