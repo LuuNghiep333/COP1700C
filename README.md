@@ -92,4 +92,3 @@ There are two notes for the order ID and the delivery note. The order ID will al
 | Completed |	In Process | Ordered | Returned |
 | --------- | ---------- | ------- | -------- |
 | Customers have received the order. | The shipment is performing! (No later than 14 days) | Customers have purchased the order. | Any order after canceling or being returned (Within 14 days) |
-
