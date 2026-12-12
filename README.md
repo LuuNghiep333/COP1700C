@@ -5,7 +5,7 @@ This project is to create an alternative database of craftable Gundam figures wi
 The project scope is to target both Gundam professional artists (known as hobbyists) and newcomers, giving customers a better experience in Gundam discovery and addressing the lack of product information. In addition, customers can discover various Gundam figures from different universes using a sorting system in this database. The content of this project specifies four main criteria in the database.
 
 ### 1. Product Details
-The prerequisites for a product are to provide the product name, providers, price, and unit, which indicate the availability of each product. In detail, the product supplement will be from various manufacturers and company providers (named the brand). Products can be classified according to the product’s height scale and crafting complexity (known as the grade) or divided into different product brands. However, each product must be unique, indicated by the product ID (assigned by providers) from The Gundam Place Store.
+The prerequisites for a product are the product name, providers, price, and unit, which indicate the availability of each product. In detail, the product supplement will be from various manufacturers and company providers (named the brand). Products can be classified according to the product’s height scale and crafting complexity (known as the grade) or divided into different product brands. However, each product must be unique, indicated by the product ID (assigned by providers) from The Gundam Place Store.
 
 ### 2. Customer Order
 The precondition for a product is to provide the product name, providers, price, and unit, which indicates the availability of each product. In detail, the product supplement will be from various manufacturers and company providers (named the brand). Products can be classified according to the product’s height scale and crafting complexity (known as the grade) or divided into different product brands. However, each product must be unique, indicated by the product ID (assigned by providers) from The Gundam Place Store.
@@ -53,14 +53,14 @@ For model frames and mecha names, this field might require additional data from 
 | XGF-02-GL | XGF02               |	Gundam Lfrith | AS101     | The Witch from Mercury | Ad Stella |
 
 #### c. Table Definition in Gundam Place Store’s Management
-| Field	     | Data Type	  | Note                     |
-| ---------- | ------------ | ------------------------ |
-| Product ID | VARCHAR (20) |	PK from SKU              |
-| Mecha ID	 | VARCHAR (20)	| PK, FK from Table: Mecha |
-| Grade      | VARCHAR (20) |                          |	
-| Brand      | VARCHAR (50) | Currency: Dollar         |
-| Price      | INT	        |                          |
-| Unit       | INT          |                          |
+| Field	for Table "Product | Data Type	  | Note                     |
+| ------------------------ | ------------ | ------------------------ |
+| Product ID               | VARCHAR (20) |	PK from SKU              |
+| Mecha ID	               | VARCHAR (20)	| PK, FK from Table: Mecha |
+| Grade                    | VARCHAR (20) |                          |	
+| Brand                    | VARCHAR (50) | Currency: Dollar         |
+| Price                    | INT	        |                          |
+| Unit                     | INT          |                          |
 
 Based on the instructions above, the product ID must be the SKU provided by The Gundam Place Store for each product, whereas the store ID will be a combination of the short-term of The Gundam Place Store (TGPS) with six random digits attached at the end of the code. The example below is a High-Grade figure named Gundam Lfrith and is provided by Bandai:
 
@@ -76,5 +76,20 @@ Based on the instructions above, the product ID must be the SKU provided by The 
 
 For the table named shipper, the shipper ID will be designated by four random letters and six random digits. It should be noted that, unlike employees, their role is temporary as they can be replaced. However, shippers are only assigned by The Gundam Place Store. For these reasons, customers should report product status to customer service via the hotline or email of The Gundam Place Store.
 
-For the table named customer, to simplify, the customer ID will be the customer’s email, which the customer can register on the online store of The Gundam Place Store. The customer's email can be a personal or business email. To meet this requirement, customers should provide at least their email address to stay in touch with The Gundam Place Store. The customer name, in contrast, will be suggested as an optional slot to identify themself. 
+For the table named customer, to simplify, the customer ID will be the customer’s email, which the customer can register on the online store of The Gundam Place Store. The customer's email can be a personal or business email. To meet this requirement, customers should provide at least their email address to stay in touch with The Gundam Place Store. The customer name, in contrast, will be suggested as an optional slot to identify themself.
+
+| Field	for Table "Delivery " | Data Type    | Note                        |
+| --------------------------- | ------------ | --------------------------- |
+| Order ID                    |	VARCHAR (10) | PK                          |
+| Customer ID	                | VARCHAR (10) | PK, FK from Table: Customer |
+| Product ID	                | VARCHAR (20) | FK from Table: Product      |
+| Shipper ID	                | VARCHAR (10) | FK from Table: Shipper      |
+| Quantity                    |	INT          |                             |	
+| Note                        |	VARCHAR (10) |	                           |
+
+There are two notes for the order ID and the delivery note. The order ID will always be randomized and unique. The delivery note will record the delivery process, which is based on the milestones below:
+
+| Completed |	In Process | Ordered | Returned |
+| --------- | ---------- | ------- | -------- |
+| Customers have received the order. | The shipment is performing! (No later than 14 days) | Customers have purchased the order. | Any order after canceling or being returned (Within 14 days) |
 
